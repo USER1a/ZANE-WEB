@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZANE Cloud Web - Experience the power of cloud browsing with Hyperbeam virtual browsers">
+    <title>ZANE Cloud Web - Power of Cloud Browsing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0088ff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 10 20 L 90 20 L 50 50 L 90 80 L 10 80 L 50 50 Z" 
+                          fill="url(#logoGradient)" 
+                          stroke="#00d4ff" 
+                          stroke-width="2"/>
+                </svg>
+                <h1 class="logo-text">ZANE Cloud Web</h1>
+            </div>
+            <p class="tagline">Power of Cloud Browsing by ZANE</p>
+        </header>
+
+        <main class="main-content">
+            <div class="control-card">
+                <div class="url-input-group">
+                    <label for="browserUrl" class="url-label">Starting URL (optional)</label>
+                    <input 
+                        type="url" 
+                        id="browserUrl" 
+                        class="url-input" 
+                        placeholder="https://example.com"
+                        data-testid="input-browser-url"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button 
+                        id="launchBtn" 
+                        class="btn btn-primary"
+                        data-testid="button-launch"
+                    >
+                        <span class="btn-icon">🚀</span>
+                        Launch Cloud Browser
+                    </button>
+                    <button 
+                        id="closeBtn" 
+                        class="btn btn-secondary" 
+                        disabled
+                        data-testid="button-close"
+                    >
+                        <span class="btn-icon">✕</span>
+                        Close Browser
+                    </button>
+                </div>
+
+                <div id="statusMessage" class="status-message" data-testid="text-status"></div>
+            </div>
+
+            <div id="browserContainer" class="browser-container hidden">
+                <div id="loadingSpinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Launching your cloud browser...</p>
+                </div>
+                <iframe 
+                    id="browserFrame" 
+                    class="browser-frame hidden"
+                    allowfullscreen
+                    allow="camera; microphone; clipboard-read; clipboard-write"
+                    data-testid="iframe-browser"
+                ></iframe>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p data-testid="text-environment">Running on Vercel • Powered by Hyperbeam</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
